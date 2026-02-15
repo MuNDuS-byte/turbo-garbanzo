@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>KeyForge</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial;
+}
+
+body{
+    background:#f5f6fa;
+    color:#222;
+    transition:.3s;
+}
+
+/* DARK THEME */
+
+body.dark{
+    background:#121212;
+    color:#eee;
+}
+
+body.dark .card,
+body.dark header,
+body.dark .modal-box{
+    background:#1e1e1e;
+    color:#eee;
+}
+
+/* HEADER */
+
+header{
+    background:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.header-right{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.theme-btn{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.cart-icon{
+    cursor:pointer;
+    font-size:20px;
+    background:#2f6bff;
+    color:white;
+    padding:8px 14px;
+    border-radius:10px;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:60px;
+    background:linear-gradient(135deg,#2f6bff,#6ea8ff);
+    color:white;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    border-radius:8px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:bold;
+    color:#2f6bff;
+    margin:12px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#2f6bff;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* CART */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    width:340px;
+    max-height:80vh;
+    overflow:auto;
+}
+
+.cart-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f2f4f8;
+    padding:8px;
+    border-radius:8px;
+    margin-bottom:8px;
+}
+
+body.dark .cart-row{
+    background:#2a2a2a;
+}
+
+.remove-btn{
+    width:auto;
+    padding:6px 10px;
+    background:#ff4d4d;
+}
+
+input{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    width:100%;
+    margin-bottom:10px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#111;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>KeyForge</h1>
+
+    <div class="header-right">
+        <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+        <div class="cart-icon" onclick="openCart()">
+            🛒 <span id="cartCount">0</span>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h2>Игровые аксессуары</h2>
+    <p>Лучшие цены в тенге</p>
+</section>
+
+<section class="products">
+
+<div class="card">
+<img src="https://static.shop.kz/upload/resize_cache/iblock/325/xwmuub8djrzj4pjruh0ycek2wv73iog0/450_450_1/189528S1.webp">
+<h3>Клавиатура Ajazz AK820</h3>
+<div class="price">42 990 ₸</div>
+<button onclick="addToCart('Ajazz AK820',42990)">В корзину</button>
+</div>
+
+<div class="card">
+<img src="https://api.technodom.kz/f3/api/v1/images/800/800/228984_1.jpg">
+<h3>Мышь USB Logitech G PRO</h3>
+<div class="price">59 990 ₸</div>
+<button onclick="addToCart('Logitech G PRO',59990)">В корзину</button>
+</div>
+
+<div class="card">
+<img src="https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/6/4/naushniki_logitech_g435_lightspeed_bt_gaming_headset_blue.jpg">
+<h3>LOGITECH G435 LIGHTSPEED</h3>
+<div class="price">49 990 ₸</div>
+<button onclick="addToCart('G435',49990)">В корзину</button>
+</div>
+
+<div class="card">
+<img src="https://c.dns-shop.kz/thumb/st1/fit/300/300/484cd55067a10171ffd59c1596b7849d/3f72aa54e2331d6157becdab98c127b1500e1c25583bba69ef1a0c4ed2ee2f88.jpg">
+<h3>ARDOR GAMING Fury PRO</h3>
+<div class="price">27 990 ₸</div>
+<button onclick="addToCart('Ardor Fury',27990)">В корзину</button>
+</div>
+
+</section>
+
+<!-- CART -->
+
+<div class="modal" id="cartModal">
+<div class="modal-box">
+<h2>Корзина</h2>
+<div id="cartItems"></div>
+<h3 id="cartTotal"></h3>
+<button onclick="openCheckout()">Оформить заказ</button>
+<button onclick="closeCart()">Закрыть</button>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+
+<div class="modal" id="checkoutModal">
+<div class="modal-box">
+<h2>Оформление заказа</h2>
+<input placeholder="Имя">
+<input placeholder="Телефон">
+<input placeholder="Адрес">
+<button onclick="fakeOrder()">Подтвердить</button>
+</div>
+</div>
+
+<footer>© Demo Store</footer>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+updateCount();
+
+/* ADD */
+
+function addToCart(name,price){
+    cart.push({name,price});
+    save();
+    updateCount();
+}
+
+/* REMOVE */
+
+function removeItem(i){
+    cart.splice(i,1);
+    save();
+    openCart();
+    updateCount();
+}
+
+/* SAVE */
+
+function save(){
+    localStorage.setItem("cart",JSON.stringify(cart));
+}
+
+function updateCount(){
+    document.getElementById("cartCount").innerText = cart.length;
+}
+
+/* CART OPEN */
+
+function openCart(){
+    let html="";
+    let total=0;
+
+    cart.forEach((item,i)=>{
+        html += `
+        <div class="cart-row">
+            <span>${item.name} — ${item.price} ₸</span>
+            <button class="remove-btn" onclick="removeItem(${i})">✖</button>
+        </div>`;
+        total += item.price;
+    });
+
+    if(cart.length===0) html="<p>Корзина пуста</p>";
+
+    document.getElementById("cartItems").innerHTML = html;
+    document.getElementById("cartTotal").innerText = "Итого: "+total+" ₸";
+    cartModal.style.display="flex";
+}
+
+function closeCart(){
+    cartModal.style.display="none";
+}
+
+/* CHECKOUT */
+
+function openCheckout(){
+    if(cart.length===0){
+        alert("Корзина пустая");
+        return;
+    }
+    checkoutModal.style.display="flex";
+}
+
+function fakeOrder(){
+    alert("Заказ оформлен (демо)");
+    cart=[];
+    save();
+    updateCount();
+    closeCart();
+    checkoutModal.style.display="none";
+}
+
+/* THEME */
+
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>

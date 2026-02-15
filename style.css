@@ -1,0 +1,142 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial;
+}
+
+body{
+    background:#f5f6fa;
+    color:#222;
+    transition:0.3s;
+}
+
+/* DARK THEME */
+
+body.dark{
+    background:#121212;
+    color:#eee;
+}
+
+body.dark header,
+body.dark .card,
+body.dark .modal-box{
+    background:#1e1e1e;
+    color:#eee;
+}
+
+/* HEADER */
+
+header{
+    background:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.header-right{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.cart-icon{
+    cursor:pointer;
+    font-size:20px;
+}
+
+.theme-btn{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:60px;
+    background:linear-gradient(135deg,#2f6bff,#6ea8ff);
+    color:white;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    border-radius:8px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:bold;
+    color:#2f6bff;
+    margin:12px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#2f6bff;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* MODALS */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    width:320px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.modal-box input{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#111;
+    color:white;
+}
